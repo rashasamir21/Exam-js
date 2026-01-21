@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NutriPlan</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/stylee.css" >
+</head>
+<body>
+    
+
+    <!-- start sidebar -->
+<div class="app-layout">
+        <aside class="sidebar">
+            <div class="brand-container">
+                <div class="brand-logo-box">
+                    <i class="fas fa-leaf"></i>
+                </div>
+                <div class="brand-text">
+                    <h1>NutriPlan</h1>
+                    <span>Your Wellness Journey</span>
+                </div>
+            </div>
+
+            <nav class="navigation-menu">
+                <p class="section-title">MAIN MENU</p>
+                <button class="nav-btn active" data-view="home">
+                    <i class="fas fa-utensils"></i> <span>Meals & Recipes</span>
+                </button>
+                <button class="nav-btn" data-view="scanner">
+                    <i class="fas fa-barcode"></i> <span>Product Scanner</span>
+                </button>
+                <button class="nav-btn" data-view="log">
+                    <i class="fas fa-clipboard-list"></i> <span>Food Log</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-user-footer">
+                <hr class="separator">
+                <div class="user-card">
+                    <div class="avatar-circle">
+                        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="user">
+                    </div>
+                    <div class="user-details">
+                        <p class="name">Youssef Amir</p>
+                        <span class="rank">Premium Member</span>
+                    </div>
+                    <i class="fas fa-chevron-down arrow-gray"></i>
+                </div>
+            </div>
+        </aside>
+        <!-- end sidebar -->
+         <!-- =================================================================================================== -->
+          <!-- ==================start mealsssssssssss========================= -->
+        <section class="main-display">
+            <header class="recipes-header">
+                <h1>Meals & Recipes</h1>
+                <p>Discover delicious and nutritious recipes tailored for you</p>
+            </header>
+            <hr class="full-line">
+
+            <div class="search-container">
+                <div class="search-input-wrapper">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="recipeSearchInput"
+                        placeholder="Search recipes by name, ingredient, or cuisine...">
+                </div>
+            </div>
+
+
+            <section id="scannerView" style="display: none;">
+                <div class="sticky-scanner-header">
+                    <h2>Product Scanner</h2>
+                    <p>Search packaged foods by name or barcode</p>
+                </div>
+
+                <div class="scanner-content">
+                    <div class="green-search-card">
+                        <div class="search-title">
+                            <i class="fas fa-bars"></i> Product Search & Barcode Scanner
+                        </div>
+                        <p class="search-subtitle">Search for packaged food products to view nutrition information</p>
+
+                        <div class="search-input-group">
+                            <div class="input-wrapper">
+                                <input type="text" id="productSearchInput"
+                                    placeholder="Search by product name (e.g., Cheerios, Nutella...)">
+                                <i class="fas fa-search"></i>
+                            </div>
+                            <button class="btn-search"
+         onclick="window.app.searchProduct(document.getElementById('productSearchInput').value)">Search</button>
+                        </div>
+
+                        <div class="or-divider"><span>or</span></div>
+
+                        <div class="search-input-group">
+                            <div class="input-wrapper">
+                                <input type="text" id="barcodeInput"
+                                    placeholder="Enter barcode number (e.g., 7613034626844)">
+                                <i class="fas fa-barcode"></i>
+                            </div>
+                            <button class="btn-lookup"><i class="fas fa-search"></i> Lookup</button>
+                        </div>
+                    </div>
+<!-- ==================================================================================================-->
+        
+                    <div class="product-categories-section">
+                        <h2 class="browse-title">Browse by Category</h2>
+                        <div class="product-cat-scroll-container">
+                            <div class="product-cat-grid" id="productCatGrid">
+                                <button class="p-cat-btn bg-orange" data-pcat="breakfast cereals"><i
+                                        class="fas fa-wheat-awn"></i> Breakfast Cereals</button>
+                                <button class="p-cat-btn bg-blue" data-pcat="beverages"><i
+                                        class="fas fa-bottle-water"></i> Beverages</button>
+                                <button class="p-cat-btn bg-purple" data-pcat="snacks"><i class="fas fa-cookie"></i>
+                                    Snacks</button>
+                                <button class="p-cat-btn bg-dark-blue" data-pcat="dairy"><i class="fas fa-cheese"></i>
+                                    Dairy Products</button>
+                                <button class="p-cat-btn bg-red" data-pcat="fruits"><i class="fas fa-apple-whole"></i>
+                                    Fruits</button>
+                                <button class="p-cat-btn bg-green" data-pcat="vegetables"><i class="fas fa-carrot"></i>
+                                    Vegetables</button>
+                                <button class="p-cat-btn bg-yellow" data-pcat="breads"><i
+                                        class="fas fa-bread-slice"></i> Breads</button>
+                            </div>
+                        </div>
+
+                        <p class="search-hint">Search for products to see results</p>
+                    </div>
+                    <div id="scannerResults" class="meals-grid">
+                        <div class="no-products-container"
+                            style="text-align: center; padding: 100px 20px; width: 100%; grid-column: 1/-1;">
+                            <div class="empty-icon" style="margin-bottom: 20px;">
+                                <i class="fas fa-box-open" style="font-size: 60px; color: #ccc;"></i>
+                            </div>
+                            <h3 style="color: #444; font-weight: 500; margin-bottom: 10px; font-size: 22px;">No products
+                                to display</h3>
+                            <p style="color: #888; font-size: 15px;">Search for a product or browse by category</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+<!-- =========================================================================================================== -->
+
+            <div class="cuisine-filters-wrapper">
+                <div class="cuisine-list" id="cuisineFilterList">
+                    <button class="cuisine-tab active" data-area="all">All Cuisines</button>
+                    <button class="cuisine-tab" data-area="Algerian">Algerian</button>
+                    <button class="cuisine-tab" data-area="American">American</button>
+                    <button class="cuisine-tab" data-area="Argentinian">Argentinian</button>
+                    <button class="cuisine-tab" data-area="Australian">Australian</button>
+                    <button class="cuisine-tab" data-area="British">British</button>
+                    <button class="cuisine-tab" data-area="Canadian">Canadian</button>
+                    <button class="cuisine-tab" data-area="Chinese">Chinese</button>
+                    <button class="cuisine-tab" data-area="Egyptian">Egyptian</button>
+                </div>
+            </div> 
+
+<!-- ================================================================================================= -->
+ <!-- start buttons -->
+             <hr class="full-line">
+            <section class="meals-section">
+                <div class="section-header">
+                    <div>
+                        <h2>Browse by Meal Type</h2>
+                        <p>Find the perfect recipe for any time of day</p>
+                    </div>
+                    <a href="#" class="view-all">View All <i class="fas fa-chevron-right"></i></a>
+                </div>
+
+                <div class="categories-grid" id="categoriesGrid">
+                    <div class="category-card" data-cat="Beef" style="background-color: #fdf2f2;">
+                        <div class="category-icon-box" style="background-color: #f05252;">
+                            <i class="fa-solid fa-drumstick-bite"></i>
+                        </div>
+                        <span>Beef</span>
+                    </div>
+
+                    <div class="category-card" data-cat="Chicken" style="background-color: #fffaf0;">
+                        <div class="category-icon-box" style="background-color: #ff9800;">
+                            <i class="fa-solid fa-drumstick-bite"></i>
+                        </div>
+                        <span>Chicken</span>
+                    </div>
+
+                    <div class="category-card" data-cat="Dessert" style="background-color: #fdf2f8;">
+                        <div class="category-icon-box" style="background-color: #e91e63;">
+                            <i class="fas fa-birthday-cake"></i>
+                        </div>
+                        <span>Dessert</span>
+                    </div>
+
+                    <div class="category-card" data-cat="Lamb" style="background-color: #fff9db;">
+                        <div class="category-icon-box" style="background-color: #f59e0b;">
+                            <i class="fa-solid fa-drumstick-bite"></i>
+                        </div>
+                        <span>Lamb</span>
+                    </div>
+
+                    <div class="category-card" data-cat="Miscellaneous" style="background-color: #f1f5f9;">
+                        <div class="category-icon-box" style="background-color: #64748b;">
+                            <i class="fa-solid fa-bowl-rice"></i>
+                        </div>
+                        <span>Miscellaneous</span>
+                    </div>
+
+                    <div class="category-card" data-cat="Pasta" style="background-color: #fffbeb;">
+                        <div class="category-icon-box" style="background-color: #d97706;">
+                            <i class="fas fa-bowl-rice"></i>
+                        </div>
+                        <span>Pasta</span>
+                    </div>
+                    <div class="category-card" data-cat="Pork" style="background-color: #fef2f2;">
+                        <div class="category-icon-box" style="background-color: #dc2626;">
+                            <i class="fas fa-bacon"></i>
+                        </div>
+                        <span>Pork</span>
+                    </div>
+
+                    <div class="category-card" data-cat="Seafood" style="background-color: #eff6ff;">
+                        <div class="category-icon-box" style="background-color: #3b82f6;">
+                            <i class="fas fa-fish"></i>
+                        </div>
+                        <span>Seafood</span>
+                    </div>
+
+                    <div class="category-card" data-cat="Side" style="background-color: #f0fdf4;">
+                        <div class="category-icon-box" style="background-color: #22c55e;">
+                            <i class="fa-solid fa-plate-wheat"></i>
+                        </div>
+                        <span>Side</span>
+                    </div>
+
+                    <div class="category-card" data-cat="Starter" style="background-color: #ecfeff;">
+                        <div class="category-icon-box" style="background-color: #06b6d4;">
+                            <i class="fa-solid fa-utensils"></i>
+                        </div>
+                        <span>Starter</span>
+                    </div>
+
+                    <div class="category-card" data-cat="Vegan" style="background-color: #f0fdf4;">
+                        <div class="category-icon-box" style="background-color: #16a34a;">
+                            <i class="fa-solid fa-leaf"></i>
+                        </div>
+                        <span>Vegan</span>
+                    </div>
+
+                    <div class="category-card" data-cat="Vegetarian" style="background-color: #f7fee7;">
+                        <div class="category-icon-box" style="background-color: #84cc16;">
+                            <i class="fa-solid fa-seedling"></i>
+                        </div>
+                        <span>Vegetarian</span>
+                    </div>
+
+                </div>
+            </section> 
+<!-- ============================================================================================================= -->
+            <div id="mealsContainer" class="meals-grid"></div>
+
+
+             <div id="recipeModal" class="recipe-modal-overlay" style="display: none;">
+                <header class="modal-header-fixed">
+                    <h2>Recipe Details</h2>
+                    <p>View full recipe information and nutrition facts</p>
+                </header>
+
+                <div class="modal-scrollable-area">
+                    <button class="back-btn" onclick="window.app.closeModal()">
+                        <i class="fas fa-arrow-left"></i> Back to Recipes
+                    </button>
+
+                    <div class="recipe-sections-wrapper">
+                        <div id="modalImageContainer"></div>
+
+                        <button class="log-btn-main" id="mainLogBtn">
+                            <i class="fas fa-clipboard-list"></i> Log This Meal
+                        </button>
+
+                        <div class="main-details-container">
+                            <div class="recipe-main-info">
+                                <div class="content-card">
+                                    <div class="card-header-flex">
+                                        <h3><i class="fas fa-list"></i> Ingredients</h3>
+                                        <span class="item-count">0 items</span>
+                                    </div>
+                                    <div id="ingredientsList" class="ingredients-checkbox-grid"></div>
+                                </div>
+
+                                <div class="content-card">
+                                    <h3><i class="fas fa-tasks"></i> Instructions</h3>
+                                    <div id="instructionsSteps"></div>
+                                </div>
+                            </div>
+
+                            <aside class="nutrition-sidebar">
+                                <div class="content-card nutrition-card">
+                                    <h3><i class="fas fa-chart-pie"></i> Nutrition Facts</h3>
+                                    <p style="color: #888; font-size: 13px; margin-bottom: 15px;">Per serving</p>
+
+                                    <div class="calories-badge">
+                                        <span style="font-size: 13px; color: #166534;">Calories per serving</span>
+                                        <h2 id="modalCalories">2379</h2>
+                                        <span style="font-size: 12px; color: #166534; opacity: 0.8;">Total: 9515
+                                            cal</span>
+                                    </div>
+
+                                    <div id="nutritionBars" class="nutrition-vertical-layout"></div>
+                                </div>
+                            </aside>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+    </div> 
+<!-- ========================================================================================================= -->
+
+     <div id="logMealModal" class="log-modal-overlay" style="display: none;">
+        <div class="log-modal-content">
+            <div class="log-modal-header">
+                <img id="miniMealImg" src="" alt="meal">
+                <div>
+                    <h3>Log This Meal</h3>
+                    <p id="miniMealName"></p>
+                </div>
+            </div>
+
+            <div class="servings-section">
+                <p>Number of Servings</p>
+                <div class="servings-controls">
+                    <button onclick="updateServings(-1)">—</button>
+                    <span id="servingCount">1</span>
+                    <button onclick="updateServings(1)">+</button>
+                </div>
+            </div>
+
+            <div class="nutrition-summary-grid">
+                <div class="nut-item">
+                    <span class="val green" id="popCal">1071</span>
+                    <span class="lbl">Calories</span>
+                </div>
+                <div class="nut-item">
+                    <span class="val blue" id="popPro">43g</span>
+                    <span class="lbl">Protein</span>
+                </div>
+                <div class="nut-item">
+                    <span class="val orange" id="popCarb">165g</span>
+                    <span class="lbl">Carbs</span>
+                </div>
+                <div class="nut-item">
+                    <span class="val purple" id="popFat">31g</span>
+                    <span class="lbl">Fat</span>
+                </div>
+            </div>
+
+            <div class="log-modal-footer">
+                <button class="cancel-btn" onclick="closeLogModal()">Cancel</button>
+                <button class="confirm-log-btn" onclick="window.app.saveTolog(currentActiveMeal)"> Log Meal </button>
+            </div>
+        </div>
+    </div>
+    
+ <!-- ======================================================================================================== -->
+
+
+      <script src="js/bootstrap.bundle.min.js" ></script>
+    <script src="js/index.js"></script>
+</body>
+</html>
